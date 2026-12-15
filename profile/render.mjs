@@ -400,6 +400,9 @@ const PIXEL = {
   E: ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
   '2': ['01110', '10001', '00001', '00010', '00100', '01000', '11111'],
   '6': ['01110', '10000', '10000', '11110', '10001', '10001', '01110'],
+  N: ['10001', '11001', '10101', '10101', '10011', '10001', '10001'],
+  A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
+  S: ['01111', '10000', '10000', '01110', '00001', '00001', '11110'],
 };
 const PIXEL_FALLBACK = ['11111', '10001', '10001', '10001', '10001', '10001', '11111'];
 
@@ -601,6 +604,111 @@ ${commitSvg}`;
   };
 }
 
+async function renderRecognition(mode) {
+  const t = THEMES[mode];
+  const rec = config.recognition;
+  const W = 1280;
+  const H = 250;
+  const D = 13;
+  const anim = new Anim(D, 11.2, 12.0);
+  const texts = [];
+  const T = (s) => {
+    texts.push(String(s));
+    return s;
+  };
+  const word = rec.word.toUpperCase();
+  const letters = [...word];
+  const rows = 7;
+  const cols = letters.length * 6 - 1;
+  const pitch = 20;
+  const cell = 16;
+  const gridW = cols * pitch - (pitch - cell);
+  const gridH = rows * pitch - (pitch - cell);
+  const gx = 48;
+  const gy = Math.round((H - gridH) / 2);
+  const tx = gx + gridW + 44;
+
+  const rnd = mulberry32(0x4e415341);
+  let baseSvg = '';
+  for (let r = 0; r < rows; r += 1) {
+    for (let c = 0; c < cols; c += 1) {
+      const v = rnd();
+      const level = v < 0.34 ? 0 : v < 0.64 ? 1 : v < 0.84 ? 2 : v < 0.95 ? 3 : 4;
+      const bucket = Math.round(((c + r) * 0.012) / 0.05);
+      const cls = anim.add('popdim', +(0.1 + bucket * 0.05).toFixed(3), 0.28, {
+        dimStart: 1.05,
+        dimDur: 0.3,
+        dimTo: 0.16,
+      });
+      baseSvg += `<rect class="${cls}" opacity="0.16" x="${gx + c * pitch}" y="${gy + r * pitch}" width="${cell}" height="${cell}" rx="4" fill="${t.squares[level]}"/>`;
+    }
+  }
+
+  let litSvg = '';
+  letters.forEach((ch, li) => {
+    const pat = PIXEL[ch] ?? PIXEL_FALLBACK;
+    for (let rr = 0; rr < 7; rr += 1) {
+      for (let cc = 0; cc < 5; cc += 1) {
+        if (pat[rr][cc] !== '1') continue;
+        const c = li * 6 + cc;
+        const r = rr;
+        const delay = 0.55 + Math.round((c * 0.03 + r * 0.004) / 0.04) * 0.04;
+        const cls = anim.add('pop', +delay.toFixed(3), 0.3);
+        litSvg += `<rect class="${cls}" x="${gx + c * pitch}" y="${gy + r * pitch}" width="${cell}" height="${cell}" rx="4" fill="${t.full}"/>`;
+      }
+    }
+  });
+
+  const defs = `<defs><linearGradient id="recSweepGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="${t.sweep}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="recClip"><rect x="${gx}" y="${gy}" width="${gridW}" height="${gridH}" rx="6"/></clipPath></defs>`;
+  const sweepCss = `@keyframes recsweep{0%,6.9%{opacity:0;transform:translateX(-120px)}8.4%{opacity:1}15%{opacity:1;transform:translateX(${gridW + 6}px)}16.2%,100%{opacity:0;transform:translateX(${gridW + 6}px)}}.sw2{animation:recsweep ${D}s cubic-bezier(.3,.7,.3,1) infinite both;transform-box:fill-box;transform-origin:center}`;
+
+  const eyebrow = T(rec.eyebrow);
+  const dateLabel = T(rec.dateLabel);
+  const title = T(rec.title);
+  const issuer = T(rec.issuer);
+  const descLines = wrapText(rec.description, 74).slice(0, 2);
+  const cta = T(rec.cta);
+
+  const eyebrowCls = anim.add('fade', 0.15, 0.3);
+  const dateCls = anim.add('fade', 0.25, 0.3);
+  const titleCls = anim.add('rise', 1.05, 0.4);
+  const issuerCls = anim.add('rise', 1.2, 0.35);
+  const ctaCls = anim.add('fade', 1.72, 0.35);
+
+  let descSvg = '';
+  descLines.forEach((line, i) => {
+    T(line);
+    const cls = anim.add('rise', +(1.38 + i * 0.12).toFixed(3), 0.32);
+    descSvg += `<text class="${cls}" x="${tx}" y="${168 + i * 22}" font-size="15" fill="${t.muted}">${esc(line)}</text>\n`;
+  });
+
+  const body = `${defs}
+${cardBg(mode, W, H)}
+<g>${baseSvg}</g>
+<g>${litSvg}</g>
+<g clip-path="url(#recClip)"><rect class="an sw2" x="${gx}" y="${gy}" width="110" height="${gridH}" fill="url(#recSweepGrad)" opacity="0"/></g>
+<text class="${eyebrowCls}" x="${tx}" y="58" font-size="13" font-weight="700" letter-spacing="1.5" fill="${t.muted}">${esc(eyebrow)}</text>
+<text class="${dateCls}" x="1232" y="58" text-anchor="end" font-size="13" fill="${t.muted}">${esc(dateLabel)}</text>
+<text class="${titleCls}" x="${tx}" y="104" font-size="28" font-weight="700" fill="${t.text}">${esc(title)}</text>
+<text class="${issuerCls}" x="${tx}" y="136" font-size="15" fill="${t.muted}">${esc(issuer)}</text>
+${descSvg}
+<text class="${ctaCls}" x="${tx}" y="224" font-size="14" font-weight="700" fill="${t.accent}">${esc(cta)}</text>`;
+  const svg = await svgCard({
+    mode,
+    w: W,
+    h: H,
+    title: rec.title,
+    body,
+    anim,
+    texts,
+    extraCss: sweepCss,
+  });
+  return {
+    svg,
+    alt: `${rec.title} — ${rec.issuer}, ${rec.dateLabel}. ${rec.description} ${rec.cta.replace(' →', '')} (PDF).`,
+  };
+}
+
 function iconSvg(iconName, t) {
   const key = `si${iconName[0].toUpperCase()}${iconName.slice(1)}`;
   const icon = simpleIcons[key];
@@ -639,6 +747,8 @@ async function renderStack(mode) {
     let logo;
     if (item.icon === 'nmap') {
       logo = `<g transform="translate(${n(x + 46.5)},${n(y + 24)}) scale(1.75)"><g class="${anim.add('pop', +(t0 + 0.12).toFixed(3), 0.3)}"><circle cx="12" cy="12" r="8.5" fill="none" stroke="${t.accent}" stroke-width="1.8"/><path d="M12 1.2v4.6M12 18.2v4.6M1.2 12h4.6M18.2 12h4.6" fill="none" stroke="${t.accent}" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="2.1" fill="${t.accent}"/></g></g>`;
+    } else if (item.icon === 'semgrep') {
+      logo = `<g transform="translate(${n(x + 46.5)},${n(y + 24)}) scale(1.75)"><g class="${anim.add('pop', +(t0 + 0.12).toFixed(3), 0.3)}"><circle cx="10.5" cy="10.5" r="6.6" fill="none" stroke="${t.accent}" stroke-width="1.8"/><path d="M15.4 15.4L21 21" fill="none" stroke="${t.accent}" stroke-width="1.8" stroke-linecap="round"/><path d="M8.4 8.7l-2 1.9 2 1.9M12.4 8.7l2 1.9-2 1.9" fill="none" stroke="${t.accent}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
     } else {
       logo = `<g transform="translate(${n(x + 46.5)},${n(y + 24)}) scale(1.75)"><g class="${anim.add('pop', +(t0 + 0.12).toFixed(3), 0.3)}">${iconSvg(item.icon, t)}</g></g>`;
     }
@@ -1117,6 +1227,7 @@ async function main() {
   const cardJobs = [
     ['header', (mode) => renderHeader(mode, photoGrid)],
     ['about', (mode) => renderAbout(mode)],
+    ['recognition', (mode) => renderRecognition(mode)],
     ['stack', (mode) => renderStack(mode)],
     ['stats', (mode) => renderStats(mode, rawData)],
     ['languages', (mode) => renderLanguages(mode, rawData, langEntries)],
@@ -1136,7 +1247,10 @@ async function main() {
   }
 
   const alt = (name) => outputs.get(`${name}-light`).alt;
-  const full = (name) => ({ type: 'full', cards: [{ name, alt: alt(name) }] });
+  const full = (name, url = null) => ({
+    type: 'full',
+    cards: [{ name, alt: alt(name), ...(url ? { url } : {}) }],
+  });
   const pair = (cards) => ({ type: 'pair', cards });
   const projectCards = config.projects.map((p) => ({
     name: `project-${p.slug}`,
@@ -1152,6 +1266,7 @@ async function main() {
   const items = [
     full('header'),
     full('about'),
+    full('recognition', config.recognition.url),
     full('stack'),
     pair([
       { name: 'stats', alt: alt('stats') },
@@ -1174,7 +1289,7 @@ async function main() {
   const readmeParts = items.map((item) => {
     if (item.type === 'full') {
       const c = item.cards[0];
-      return pic(c.name, c.alt, '100%');
+      return c.url ? linkedPic(c.url, c.name, c.alt, '100%') : pic(c.name, c.alt, '100%');
     }
     if (item.type === 'pair') {
       return item.cards
@@ -1191,7 +1306,10 @@ async function main() {
     const parts = items.map((item) => {
       if (item.type === 'full') {
         const c = item.cards[0];
-        return `<img class="full" src="cards/${c.name}-${mode}.svg" alt="${esc(c.alt)}">`;
+        const img = `<img class="full" src="cards/${c.name}-${mode}.svg" alt="${esc(c.alt)}">`;
+        return c.url
+          ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${img}</a>`
+          : img;
       }
       if (item.type === 'pair') {
         const imgs = item.cards

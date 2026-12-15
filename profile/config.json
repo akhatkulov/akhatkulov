@@ -10,8 +10,8 @@
       "date": "2026-12-16"
     },
     {
-      "message": "building RedEyes WAF — inline reverse-proxy WAF",
-      "date": "2026-12-09"
+      "message": "recognized by NASA VDP for responsible disclosure",
+      "date": "2026-11-18"
     },
     {
       "message": "shipped BurpPro MCP — Burp Suite Pro from AI agents",
@@ -23,22 +23,70 @@
     }
   ],
   "stack": [
-    { "name": "Python", "icon": "python" },
-    { "name": "Kotlin", "icon": "kotlin" },
-    { "name": "C++", "icon": "cplusplus" },
-    { "name": "Go", "icon": "go" },
-    { "name": "Bash", "icon": "gnubash" },
-    { "name": "Android", "icon": "android" },
-    { "name": "Django", "icon": "django" },
-    { "name": "FastAPI", "icon": "fastapi" },
-    { "name": "Next.js", "icon": "nextdotjs" },
-    { "name": "PostgreSQL", "icon": "postgresql" },
-    { "name": "Redis", "icon": "redis" },
-    { "name": "Docker", "icon": "docker" },
-    { "name": "Nginx", "icon": "nginx" },
-    { "name": "Burp Suite", "icon": "burpsuite" },
-    { "name": "Debian", "icon": "debian" },
-    { "name": "Git", "icon": "git" }
+    {
+      "name": "Python",
+      "icon": "python"
+    },
+    {
+      "name": "Kotlin",
+      "icon": "kotlin"
+    },
+    {
+      "name": "C++",
+      "icon": "cplusplus"
+    },
+    {
+      "name": "Go",
+      "icon": "go"
+    },
+    {
+      "name": "Bash",
+      "icon": "gnubash"
+    },
+    {
+      "name": "Android",
+      "icon": "android"
+    },
+    {
+      "name": "FastAPI",
+      "icon": "fastapi"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "postgresql"
+    },
+    {
+      "name": "Docker",
+      "icon": "docker"
+    },
+    {
+      "name": "Nginx",
+      "icon": "nginx"
+    },
+    {
+      "name": "Git",
+      "icon": "git"
+    },
+    {
+      "name": "Burp Suite",
+      "icon": "burpsuite"
+    },
+    {
+      "name": "OWASP ZAP",
+      "icon": "owasp"
+    },
+    {
+      "name": "Semgrep",
+      "icon": "semgrep"
+    },
+    {
+      "name": "GitLab CI/CD",
+      "icon": "gitlab"
+    },
+    {
+      "name": "Claude Code",
+      "icon": "claudecode"
+    }
   ],
   "projects": [
     {
@@ -47,7 +95,11 @@
       "url": "https://platform.hacknow.uz",
       "description": "Cybersecurity training platform with CTF challenges, hands-on labs and sandboxed code execution.",
       "language": "TypeScript",
-      "tags": ["ctf", "labs", "platform"]
+      "tags": [
+        "ctf",
+        "labs",
+        "platform"
+      ]
     },
     {
       "name": "HackNow OS",
@@ -55,7 +107,11 @@
       "url": "https://github.com/HackNow-uz/hacknow-os",
       "description": "Debian-based security distro with 60+ tools, custom XFCE desktop and full Uzbek localization.",
       "language": "Shell",
-      "tags": ["debian", "distro", "offensive"]
+      "tags": [
+        "debian",
+        "distro",
+        "offensive"
+      ]
     },
     {
       "name": "BurpPro MCP",
@@ -63,7 +119,11 @@
       "url": "https://github.com/akhatkulov/Burp-MCP-Me262",
       "description": "MCP server for Burp Suite Pro — active scans, fuzzer, Collaborator and reports for AI agents.",
       "language": "Kotlin",
-      "tags": ["mcp", "burp-suite", "ai-agents"]
+      "tags": [
+        "mcp",
+        "burp-suite",
+        "ai-agents"
+      ]
     },
     {
       "name": "RedEyes WAF",
@@ -71,7 +131,11 @@
       "url": "https://redeyes.uz/",
       "description": "Inline reverse-proxy WAF that normalizes requests and fuses four detection engines.",
       "language": "Go",
-      "tags": ["waf", "reverse-proxy", "detection"]
+      "tags": [
+        "waf",
+        "reverse-proxy",
+        "detection"
+      ]
     }
   ],
   "links": [
@@ -95,5 +159,16 @@
       "icon": "email",
       "url": "mailto:Merojtegin@gmail.com"
     }
-  ]
+  ],
+  "recognition": {
+    "eyebrow": "RECOGNITION",
+    "word": "NASA",
+    "title": "NASA VDP Letter of Recognition",
+    "issuer": "National Aeronautics and Space Administration",
+    "date": "2026-11-18",
+    "dateLabel": "Nov 18, 2026",
+    "description": "Recognized for identifying a vulnerability and reporting it responsibly under NASA's Vulnerability Disclosure Policy.",
+    "cta": "Read the letter →",
+    "url": "https://me262.u2s.uz/media/recognitions/nasa-vdp-letter-of-recognition.pdf"
+  }
 }
