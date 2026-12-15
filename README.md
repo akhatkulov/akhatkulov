@@ -8,7 +8,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img alt="Stack by role — SENIOR WEB PENTESTER: Burp Suite, OWASP ZAP, Nmap, Wireshark. APPSEC ENGINEER: Semgrep, MobSF, DefectDojo, GitLab CI/CD. RED TEAMER: Kali Linux, Go, C++, Claude Code. SENIOR DEVELOPER: Python, Kotlin, FastAPI, PostgreSQL." src="profile/cards/stack-light.svg" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img alt="GitHub stats: 339 commits, 4 pull requests, 0 issues, 330 stars, 85 repos." src="profile/cards/stats-light.svg" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img alt="Most used languages: JavaScript 41.3%, Python 32.3%, HTML 6.8%, Go 4.4%, CSS 3.8%, Other 11.5%." src="profile/cards/languages-light.svg" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img alt="GitHub stats: 339 commits, 4 pull requests, 0 issues, 330 stars, 85 repos." src="profile/cards/stats-light.svg" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img alt="Most used languages: JavaScript 41.5%, Python 32.1%, HTML 6.8%, Go 4.4%, CSS 3.8%, Other 11.4%." src="profile/cards/languages-light.svg" width="49%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img alt="Contribution graph: 6,694 contributions, current streak 13 days, longest streak 36 days." src="profile/cards/streak-light.svg" width="100%"></picture>
 
