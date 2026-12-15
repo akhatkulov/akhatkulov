@@ -1,7 +1,8 @@
 {
   "username": "akhatkulov",
   "name": "Me262",
-  "role": "AppSec Engineer · Red Teamer",
+  "role": "Senior Web Pentester · AppSec Engineer · Red Teamer",
+  "role2": "Senior Developer",
   "location": "Tashkent, Uzbekistan",
   "photo": "profile/avatar.jpg",
   "about": [
@@ -22,70 +23,94 @@
       "date": "2024-02-24"
     }
   ],
-  "stack": [
+  "stackGroups": [
     {
-      "name": "Python",
-      "icon": "python"
+      "role": "SENIOR WEB PENTESTER",
+      "note": "web · API · OWASP Top 10",
+      "tools": [
+        {
+          "name": "Burp Suite",
+          "icon": "burpsuite"
+        },
+        {
+          "name": "OWASP ZAP",
+          "icon": "owasp"
+        },
+        {
+          "name": "Nmap",
+          "icon": "nmap"
+        },
+        {
+          "name": "Wireshark",
+          "icon": "wireshark"
+        }
+      ]
     },
     {
-      "name": "Kotlin",
-      "icon": "kotlin"
+      "role": "APPSEC ENGINEER",
+      "note": "SAST · DAST · API security",
+      "tools": [
+        {
+          "name": "Semgrep",
+          "icon": "semgrep"
+        },
+        {
+          "name": "MobSF",
+          "icon": "mobsf"
+        },
+        {
+          "name": "DefectDojo",
+          "icon": "defectdojo"
+        },
+        {
+          "name": "GitLab CI/CD",
+          "icon": "gitlab"
+        }
+      ]
     },
     {
-      "name": "C++",
-      "icon": "cplusplus"
+      "role": "RED TEAMER",
+      "note": "exploit dev · tooling · AI agents",
+      "tools": [
+        {
+          "name": "Kali Linux",
+          "icon": "kalilinux"
+        },
+        {
+          "name": "Go",
+          "icon": "go"
+        },
+        {
+          "name": "C++",
+          "icon": "cplusplus"
+        },
+        {
+          "name": "Claude Code",
+          "icon": "claudecode"
+        }
+      ]
     },
     {
-      "name": "Go",
-      "icon": "go"
-    },
-    {
-      "name": "Bash",
-      "icon": "gnubash"
-    },
-    {
-      "name": "Android",
-      "icon": "android"
-    },
-    {
-      "name": "FastAPI",
-      "icon": "fastapi"
-    },
-    {
-      "name": "PostgreSQL",
-      "icon": "postgresql"
-    },
-    {
-      "name": "Docker",
-      "icon": "docker"
-    },
-    {
-      "name": "Nginx",
-      "icon": "nginx"
-    },
-    {
-      "name": "Git",
-      "icon": "git"
-    },
-    {
-      "name": "Burp Suite",
-      "icon": "burpsuite"
-    },
-    {
-      "name": "OWASP ZAP",
-      "icon": "owasp"
-    },
-    {
-      "name": "Semgrep",
-      "icon": "semgrep"
-    },
-    {
-      "name": "GitLab CI/CD",
-      "icon": "gitlab"
-    },
-    {
-      "name": "Claude Code",
-      "icon": "claudecode"
+      "role": "SENIOR DEVELOPER",
+      "note": "backend · mobile · APIs · data",
+      "tools": [
+        {
+          "name": "Python",
+          "icon": "python"
+        },
+        {
+          "name": "Kotlin",
+          "icon": "kotlin"
+        },
+        {
+          "name": "FastAPI",
+          "icon": "fastapi"
+        },
+        {
+          "name": "PostgreSQL",
+          "icon": "postgresql"
+        }
+      ]
     }
   ],
   "projects": [

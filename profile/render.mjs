@@ -519,6 +519,10 @@ async function renderHeader(mode, photoGrid) {
   const locCls = anim.add('rise', 2.6, 0.4);
   const role = T(config.role);
   const location = T(config.location);
+  const role2 = config.role2 ? T(config.role2) : '';
+  const roleLine2 = role2
+    ? `<tspan fill="${t.accent}" font-weight="700">${esc(role2)}</tspan><tspan> · ${esc(location)}</tspan>`
+    : esc(location);
 
   const body = `${defs}
 ${cardBg(mode, W, H)}
@@ -526,10 +530,11 @@ ${cardBg(mode, W, H)}
 <g>${baseSvg}</g>
 <g>${litSvg}</g>
 <g clip-path="url(#nameClip)"><rect class="an sw" x="${nX}" y="${nY}" width="${sweepW}" height="${gridH}" fill="url(#sweepGrad)" opacity="0"/></g>
-<text class="${roleCls}" x="${n(centerX)}" y="${nY + gridH + 62}" text-anchor="middle" font-size="27" font-weight="700" fill="${t.text}">${esc(role)}</text>
-<text class="${locCls}" x="${n(centerX)}" y="${nY + gridH + 100}" text-anchor="middle" font-size="18" fill="${t.muted}">${esc(location)}</text>`;
+<text class="${roleCls}" x="${n(centerX)}" y="${nY + gridH + 58}" text-anchor="middle" font-size="21" font-weight="700" fill="${t.text}">${esc(role)}</text>
+<text class="${locCls}" x="${n(centerX)}" y="${nY + gridH + 94}" text-anchor="middle" font-size="17" fill="${t.muted}">${roleLine2}</text>`;
 
-  const title = `${config.name} — ${config.role}, ${config.location}`;
+  const fullRole = `${config.role}${config.role2 ? ` · ${config.role2}` : ''}`;
+  const title = `${config.name} — ${fullRole}, ${config.location}`;
   const svg = await svgCard({
     mode,
     w: W,
@@ -540,7 +545,7 @@ ${cardBg(mode, W, H)}
     texts,
     extraCss: sweepCss,
   });
-  return { svg, alt: `${config.name} — ${config.role} from ${config.location}. A contribution-square portrait beside the name ${name} in a pixel grid.` };
+  return { svg, alt: `${config.name} — ${fullRole} from ${config.location}. A contribution-square portrait beside the name ${name} in a pixel grid.` };
 }
 
 async function renderAbout(mode) {
@@ -716,17 +721,34 @@ function iconSvg(iconName, t) {
   return '';
 }
 
+function customStackIcon(icon, t) {
+  const stroke = `fill="none" stroke="${t.accent}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`;
+  if (icon === 'nmap') {
+    return `<circle cx="12" cy="12" r="8.5" ${stroke}/><path d="M12 1.2v4.6M12 18.2v4.6M1.2 12h4.6M18.2 12h4.6" ${stroke}/><circle cx="12" cy="12" r="2.1" fill="${t.accent}"/>`;
+  }
+  if (icon === 'semgrep') {
+    return `<circle cx="10.5" cy="10.5" r="6.6" ${stroke}/><path d="M15.4 15.4L21 21" ${stroke}/><path d="M8.4 8.7l-2 1.9 2 1.9M12.4 8.7l2 1.9-2 1.9" fill="none" stroke="${t.accent}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  if (icon === 'mobsf') {
+    return `<rect x="7" y="2.4" width="10" height="19.2" rx="2.4" ${stroke}/><path d="M10.6 18.4h2.8M9.4 11.4l1.8 1.8 3.4-3.7" ${stroke}/>`;
+  }
+  if (icon === 'defectdojo') {
+    return `<circle cx="12" cy="13.2" r="5.2" ${stroke}/><path d="M12 8v10.4M8.4 9.2L7 6.4M15.6 9.2L17 6.4M6.8 11.6L3.6 10.4M17.2 11.6l3.2-1.2M6.8 15H3.4M17.2 15h3.4M8.8 17.8l-2.2 2.2M15.2 17.8l2.2 2.2" ${stroke}/>`;
+  }
+  return '';
+}
+
 async function renderStack(mode) {
   const t = THEMES[mode];
   const W = 1280;
   const tileW = 135;
   const tileH = 135;
-  const cols = 8;
-  const gap = 16;
+  const tileGap = 16;
+  const colGap = 16;
   const padX = 44;
-  const top = 72;
-  const rows = Math.ceil(Math.min(config.stack.length, 16) / cols);
-  const H = top + rows * tileH + (rows - 1) * gap + 36;
+  const colW = tileW * 2 + tileGap;
+  const tilesTop = 130;
+  const H = tilesTop + tileH * 2 + tileGap + 36;
   const D = 12;
   const anim = new Anim(D, 10.4, 11.2);
   const texts = [];
@@ -735,35 +757,46 @@ async function renderStack(mode) {
     return s;
   };
   const heading = T('STACK');
-  let tiles = '';
-  config.stack.slice(0, 16).forEach((item, idx) => {
-    const row = Math.floor(idx / cols);
-    const col = idx % cols;
-    const x = padX + col * (tileW + gap);
-    const y = top + row * (tileH + gap);
-    const t0 = 0.28 + idx * 0.075;
-    const cls = anim.add('flip', +t0.toFixed(3), 0.45);
-    const name = T(item.name);
-    let logo;
-    if (item.icon === 'nmap') {
-      logo = `<g transform="translate(${n(x + 46.5)},${n(y + 24)}) scale(1.75)"><g class="${anim.add('pop', +(t0 + 0.12).toFixed(3), 0.3)}"><circle cx="12" cy="12" r="8.5" fill="none" stroke="${t.accent}" stroke-width="1.8"/><path d="M12 1.2v4.6M12 18.2v4.6M1.2 12h4.6M18.2 12h4.6" fill="none" stroke="${t.accent}" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="2.1" fill="${t.accent}"/></g></g>`;
-    } else if (item.icon === 'semgrep') {
-      logo = `<g transform="translate(${n(x + 46.5)},${n(y + 24)}) scale(1.75)"><g class="${anim.add('pop', +(t0 + 0.12).toFixed(3), 0.3)}"><circle cx="10.5" cy="10.5" r="6.6" fill="none" stroke="${t.accent}" stroke-width="1.8"/><path d="M15.4 15.4L21 21" fill="none" stroke="${t.accent}" stroke-width="1.8" stroke-linecap="round"/><path d="M8.4 8.7l-2 1.9 2 1.9M12.4 8.7l2 1.9-2 1.9" fill="none" stroke="${t.accent}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
-    } else {
-      logo = `<g transform="translate(${n(x + 46.5)},${n(y + 24)}) scale(1.75)"><g class="${anim.add('pop', +(t0 + 0.12).toFixed(3), 0.3)}">${iconSvg(item.icon, t)}</g></g>`;
-    }
-    tiles += `<g class="${cls}">
+  const roleBaseline = 92;
+  const noteBaseline = 112;
+  let colsSvg = '';
+  config.stackGroups.slice(0, 4).forEach((group, gi) => {
+    const colX = padX + gi * (colW + colGap);
+    const headerCls = anim.add('rise', +(0.14 + gi * 0.08).toFixed(3), 0.35);
+    const role = T(group.role);
+    const note = T(group.note);
+    colsSvg += `<g class="${headerCls}">
+<rect x="${colX}" y="${roleBaseline - 11}" width="10" height="10" rx="2" fill="${t.accent}"/>
+<text x="${colX + 18}" y="${roleBaseline}" font-size="15" font-weight="700" letter-spacing="0.3" fill="${t.accent}">${esc(role)}</text>
+<text x="${colX + 18}" y="${noteBaseline}" font-size="11" fill="${t.muted}">${esc(note)}</text>
+</g>
+`;
+    group.tools.slice(0, 4).forEach((item, ti) => {
+      const x = colX + (ti % 2) * (tileW + tileGap);
+      const y = tilesTop + Math.floor(ti / 2) * (tileH + tileGap);
+      const idx = gi * 4 + ti;
+      const t0 = 0.32 + idx * 0.07;
+      const cls = anim.add('flip', +t0.toFixed(3), 0.45);
+      const name = T(item.name);
+      const iconCls = anim.add('pop', +(t0 + 0.12).toFixed(3), 0.3);
+      const custom = customStackIcon(item.icon, t);
+      const logo = `<g transform="translate(${n(x + 46.5)},${n(y + 24)}) scale(1.75)"><g class="${iconCls}">${custom || iconSvg(item.icon, t)}</g></g>`;
+      colsSvg += `<g class="${cls}">
 <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="16" fill="${t.tileBg}" stroke="${t.border}" stroke-width="1.5"/>
 ${logo}
 <text x="${n(x + tileW / 2)}" y="${y + 109}" text-anchor="middle" font-size="14" font-weight="700" fill="${t.text}">${esc(name)}</text>
 </g>
 `;
+    });
   });
   const body = `${cardBg(mode, W, H)}
-<text x="${padX}" y="46" font-size="13" font-weight="700" letter-spacing="1.5" fill="${t.muted}">${esc(heading)}</text>
-${tiles}`;
-  const svg = await svgCard({ mode, w: W, h: H, title: 'Stack', body, anim, texts });
-  return { svg, alt: `Stack: ${config.stack.map((s) => s.name).join(', ')}.` };
+<text x="${padX}" y="42" font-size="13" font-weight="700" letter-spacing="1.5" fill="${t.muted}">${esc(heading)}</text>
+${colsSvg}`;
+  const svg = await svgCard({ mode, w: W, h: H, title: 'Stack by role', body, anim, texts });
+  const altStack = config.stackGroups
+    .map((g) => `${g.role}: ${g.tools.map((x) => x.name).join(', ')}`)
+    .join('. ');
+  return { svg, alt: `Stack by role — ${altStack}.` };
 }
 
 function followersLabel(rawData) {
