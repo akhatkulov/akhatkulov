@@ -1,0 +1,99 @@
+{
+  "username": "akhatkulov",
+  "name": "Me262",
+  "role": "AppSec Engineer · Red Teamer",
+  "location": "Tashkent, Uzbekistan",
+  "photo": "profile/avatar.jpg",
+  "about": [
+    {
+      "message": "leading AppSec for Universalbank mobile banking",
+      "date": "2026-12-16"
+    },
+    {
+      "message": "building RedEyes WAF — inline reverse-proxy WAF",
+      "date": "2026-12-09"
+    },
+    {
+      "message": "shipped BurpPro MCP — Burp Suite Pro from AI agents",
+      "date": "2026-10-07"
+    },
+    {
+      "message": "founded HackNow — cybersecurity training platform",
+      "date": "2024-02-24"
+    }
+  ],
+  "stack": [
+    { "name": "Python", "icon": "python" },
+    { "name": "Kotlin", "icon": "kotlin" },
+    { "name": "C++", "icon": "cplusplus" },
+    { "name": "Go", "icon": "go" },
+    { "name": "Bash", "icon": "gnubash" },
+    { "name": "Android", "icon": "android" },
+    { "name": "Django", "icon": "django" },
+    { "name": "FastAPI", "icon": "fastapi" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "Redis", "icon": "redis" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Nginx", "icon": "nginx" },
+    { "name": "Burp Suite", "icon": "burpsuite" },
+    { "name": "Debian", "icon": "debian" },
+    { "name": "Git", "icon": "git" }
+  ],
+  "projects": [
+    {
+      "name": "HackNow Platform",
+      "slug": "hacknow-platform",
+      "url": "https://platform.hacknow.uz",
+      "description": "Cybersecurity training platform with CTF challenges, hands-on labs and sandboxed code execution.",
+      "language": "TypeScript",
+      "tags": ["ctf", "labs", "platform"]
+    },
+    {
+      "name": "HackNow OS",
+      "slug": "hacknow-os",
+      "url": "https://github.com/HackNow-uz/hacknow-os",
+      "description": "Debian-based security distro with 60+ tools, custom XFCE desktop and full Uzbek localization.",
+      "language": "Shell",
+      "tags": ["debian", "distro", "offensive"]
+    },
+    {
+      "name": "BurpPro MCP",
+      "slug": "burppro-mcp",
+      "url": "https://github.com/akhatkulov/Burp-MCP-Me262",
+      "description": "MCP server for Burp Suite Pro — active scans, fuzzer, Collaborator and reports for AI agents.",
+      "language": "Kotlin",
+      "tags": ["mcp", "burp-suite", "ai-agents"]
+    },
+    {
+      "name": "RedEyes WAF",
+      "slug": "redeyes-waf",
+      "url": "https://redeyes.uz/",
+      "description": "Inline reverse-proxy WAF that normalizes requests and fuses four detection engines.",
+      "language": "Go",
+      "tags": ["waf", "reverse-proxy", "detection"]
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/Akhatkulov"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/akhatkulov/"
+    },
+    {
+      "label": "Telegram",
+      "icon": "telegram",
+      "url": "https://t.me/Akhatkulov"
+    },
+    {
+      "label": "Email",
+      "icon": "email",
+      "url": "mailto:Merojtegin@gmail.com"
+    }
+  ]
+}
