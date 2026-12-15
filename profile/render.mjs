@@ -735,20 +735,36 @@ function customStackIcon(icon, t) {
   if (icon === 'defectdojo') {
     return `<circle cx="12" cy="13.2" r="5.2" ${stroke}/><path d="M12 8v10.4M8.4 9.2L7 6.4M15.6 9.2L17 6.4M6.8 11.6L3.6 10.4M17.2 11.6l3.2-1.2M6.8 15H3.4M17.2 15h3.4M8.8 17.8l-2.2 2.2M15.2 17.8l2.2 2.2" ${stroke}/>`;
   }
+  if (icon === 'gitleaks') {
+    return `<rect x="5.2" y="10.4" width="13.6" height="10.2" rx="2.4" ${stroke}/><path d="M8.2 10.4V7.9a3.8 3.8 0 0 1 7.6 0v2.5" ${stroke}/><circle cx="12" cy="15" r="1.3" fill="${t.accent}"/><path d="M12 15.8v2.1" ${stroke}/>`;
+  }
+  if (icon === 'cyclonedx') {
+    return `<path d="M12 2.6l8.2 4.4v10l-8.2 4.4-8.2-4.4v-10z" ${stroke}/><path d="M3.8 7l8.2 4.5L20.2 7M12 11.5v9.9" ${stroke}/>`;
+  }
+  if (icon === 'sigstore') {
+    return `<circle cx="12" cy="9.6" r="6" ${stroke}/><path d="M9.2 9.7l2 2 3.7-3.9" ${stroke}/><path d="M8.5 14.8l-1.5 5.6 5-2.4 5 2.4-1.5-5.6" ${stroke}/>`;
+  }
+  if (icon === 'frida') {
+    return `<rect x="6.6" y="2.2" width="10.8" height="19.6" rx="2.4" ${stroke}/><path d="M12 6.8v4.5a2 2 0 0 0 2 2h1.7" ${stroke}/><circle cx="12" cy="6.8" r="1.1" fill="${t.accent}"/>`;
+  }
   return '';
 }
 
 async function renderStack(mode) {
   const t = THEMES[mode];
   const W = 1280;
-  const tileW = 135;
-  const tileH = 135;
-  const tileGap = 16;
-  const colGap = 16;
+  const tileW = 108;
+  const tileH = 108;
+  const tileGap = 12;
+  const rowGap = 14;
+  const cols = 8;
   const padX = 44;
-  const colW = tileW * 2 + tileGap;
-  const tilesTop = 130;
-  const H = tilesTop + tileH * 2 + tileGap + 36;
+  const tilesTop = 68;
+  const tilesAreaW = cols * tileW + (cols - 1) * tileGap;
+  const tilesX = W - padX - tilesAreaW;
+  const totalTools = config.stackGroups.reduce((s, g) => s + g.tools.length, 0);
+  const rows = config.stackGroups.reduce((s, g) => s + Math.ceil(g.tools.length / cols), 0);
+  const H = tilesTop + rows * tileH + (rows - 1) * rowGap + 34;
   const D = 12;
   const anim = new Anim(D, 10.4, 11.2);
   const texts = [];
@@ -757,40 +773,46 @@ async function renderStack(mode) {
     return s;
   };
   const heading = T('STACK');
-  const roleBaseline = 92;
-  const noteBaseline = 112;
+  const summary = T(`${totalTools} tools · ${config.stackGroups.length} roles`);
+  let startRow = 0;
+  let idx = 0;
   let colsSvg = '';
   config.stackGroups.slice(0, 4).forEach((group, gi) => {
-    const colX = padX + gi * (colW + colGap);
-    const headerCls = anim.add('rise', +(0.14 + gi * 0.08).toFixed(3), 0.35);
+    const groupRows = Math.ceil(group.tools.length / cols);
+    const rowY = tilesTop + startRow * (tileH + rowGap);
+    const headerCls = anim.add('rise', +(0.12 + gi * 0.06).toFixed(3), 0.35);
     const role = T(group.role);
     const note = T(group.note);
     colsSvg += `<g class="${headerCls}">
-<rect x="${colX}" y="${roleBaseline - 11}" width="10" height="10" rx="2" fill="${t.accent}"/>
-<text x="${colX + 18}" y="${roleBaseline}" font-size="15" font-weight="700" letter-spacing="0.3" fill="${t.accent}">${esc(role)}</text>
-<text x="${colX + 18}" y="${noteBaseline}" font-size="11" fill="${t.muted}">${esc(note)}</text>
+<rect x="${padX}" y="${rowY + 39}" width="10" height="10" rx="2" fill="${t.accent}"/>
+<text x="${padX + 18}" y="${rowY + 50}" font-size="15" font-weight="700" letter-spacing="0.3" fill="${t.accent}">${esc(role)}</text>
+<text x="${padX}" y="${rowY + 72}" font-size="11" fill="${t.muted}">${esc(note)}</text>
 </g>
 `;
-    group.tools.slice(0, 4).forEach((item, ti) => {
-      const x = colX + (ti % 2) * (tileW + tileGap);
-      const y = tilesTop + Math.floor(ti / 2) * (tileH + tileGap);
-      const idx = gi * 4 + ti;
-      const t0 = 0.32 + idx * 0.07;
+    group.tools.forEach((item, ti) => {
+      const r = Math.floor(ti / cols);
+      const c = ti % cols;
+      const x = tilesX + c * (tileW + tileGap);
+      const y = rowY + r * (tileH + tileGap);
+      const t0 = 0.3 + idx * 0.045;
       const cls = anim.add('flip', +t0.toFixed(3), 0.45);
       const name = T(item.name);
       const iconCls = anim.add('pop', +(t0 + 0.12).toFixed(3), 0.3);
       const custom = customStackIcon(item.icon, t);
-      const logo = `<g transform="translate(${n(x + 46.5)},${n(y + 24)}) scale(1.75)"><g class="${iconCls}">${custom || iconSvg(item.icon, t)}</g></g>`;
+      const logo = `<g transform="translate(${n(x + 36)},${n(y + 22)}) scale(1.5)"><g class="${iconCls}">${custom || iconSvg(item.icon, t)}</g></g>`;
       colsSvg += `<g class="${cls}">
-<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="16" fill="${t.tileBg}" stroke="${t.border}" stroke-width="1.5"/>
+<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="14" fill="${t.tileBg}" stroke="${t.border}" stroke-width="1.5"/>
 ${logo}
-<text x="${n(x + tileW / 2)}" y="${y + 109}" text-anchor="middle" font-size="14" font-weight="700" fill="${t.text}">${esc(name)}</text>
+<text x="${n(x + tileW / 2)}" y="${y + 90}" text-anchor="middle" font-size="12" font-weight="700" fill="${t.text}">${esc(name)}</text>
 </g>
 `;
+      idx += 1;
     });
+    startRow += groupRows;
   });
   const body = `${cardBg(mode, W, H)}
 <text x="${padX}" y="42" font-size="13" font-weight="700" letter-spacing="1.5" fill="${t.muted}">${esc(heading)}</text>
+<text x="${W - padX}" y="42" text-anchor="end" font-size="12" fill="${t.muted}">${esc(summary)}</text>
 ${colsSvg}`;
   const svg = await svgCard({ mode, w: W, h: H, title: 'Stack by role', body, anim, texts });
   const altStack = config.stackGroups

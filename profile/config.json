@@ -43,12 +43,28 @@
         {
           "name": "Wireshark",
           "icon": "wireshark"
+        },
+        {
+          "name": "Metasploit",
+          "icon": "metasploit"
+        },
+        {
+          "name": "Hashcat",
+          "icon": "hashcat"
+        },
+        {
+          "name": "Postman",
+          "icon": "postman"
+        },
+        {
+          "name": "Curl",
+          "icon": "curl"
         }
       ]
     },
     {
       "role": "APPSEC ENGINEER",
-      "note": "SAST · DAST · API security",
+      "note": "SAST · DAST · secure SDLC",
       "tools": [
         {
           "name": "Semgrep",
@@ -65,6 +81,22 @@
         {
           "name": "GitLab CI/CD",
           "icon": "gitlab"
+        },
+        {
+          "name": "Gitleaks",
+          "icon": "gitleaks"
+        },
+        {
+          "name": "CycloneDX",
+          "icon": "cyclonedx"
+        },
+        {
+          "name": "Cosign",
+          "icon": "sigstore"
+        },
+        {
+          "name": "Docker",
+          "icon": "docker"
         }
       ]
     },
@@ -77,38 +109,70 @@
           "icon": "kalilinux"
         },
         {
-          "name": "Go",
-          "icon": "go"
+          "name": "Arch Linux",
+          "icon": "archlinux"
+        },
+        {
+          "name": "Bash",
+          "icon": "gnubash"
         },
         {
           "name": "C++",
           "icon": "cplusplus"
         },
         {
-          "name": "Claude Code",
-          "icon": "claudecode"
-        }
-      ]
-    },
-    {
-      "role": "SENIOR DEVELOPER",
-      "note": "backend · mobile · APIs · data",
-      "tools": [
+          "name": "Go",
+          "icon": "go"
+        },
         {
           "name": "Python",
           "icon": "python"
         },
         {
+          "name": "Claude Code",
+          "icon": "claudecode"
+        },
+        {
+          "name": "Frida",
+          "icon": "frida"
+        }
+      ]
+    },
+    {
+      "role": "SENIOR DEVELOPER",
+      "note": "backend · mobile · full-stack",
+      "tools": [
+        {
           "name": "Kotlin",
           "icon": "kotlin"
+        },
+        {
+          "name": "Android",
+          "icon": "android"
         },
         {
           "name": "FastAPI",
           "icon": "fastapi"
         },
         {
+          "name": "Django",
+          "icon": "django"
+        },
+        {
           "name": "PostgreSQL",
           "icon": "postgresql"
+        },
+        {
+          "name": "Redis",
+          "icon": "redis"
+        },
+        {
+          "name": "Next.js",
+          "icon": "nextdotjs"
+        },
+        {
+          "name": "Git",
+          "icon": "git"
         }
       ]
     }
