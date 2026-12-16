@@ -23,158 +23,134 @@
       "date": "2024-02-24"
     }
   ],
-  "stackGroups": [
+  "stack": [
     {
-      "role": "SENIOR WEB PENTESTER",
-      "note": "web · API · OWASP Top 10",
-      "tools": [
-        {
-          "name": "Burp Suite",
-          "icon": "burpsuite"
-        },
-        {
-          "name": "OWASP ZAP",
-          "icon": "owasp"
-        },
-        {
-          "name": "Nmap",
-          "icon": "nmap"
-        },
-        {
-          "name": "Wireshark",
-          "icon": "wireshark"
-        },
-        {
-          "name": "Metasploit",
-          "icon": "metasploit"
-        },
-        {
-          "name": "Hashcat",
-          "icon": "hashcat"
-        },
-        {
-          "name": "Postman",
-          "icon": "postman"
-        },
-        {
-          "name": "Curl",
-          "icon": "curl"
-        }
-      ]
+      "name": "Burp Suite",
+      "icon": "burpsuite"
     },
     {
-      "role": "APPSEC ENGINEER",
-      "note": "SAST · DAST · secure SDLC",
-      "tools": [
-        {
-          "name": "Semgrep",
-          "icon": "semgrep"
-        },
-        {
-          "name": "MobSF",
-          "icon": "mobsf"
-        },
-        {
-          "name": "DefectDojo",
-          "icon": "defectdojo"
-        },
-        {
-          "name": "GitLab CI/CD",
-          "icon": "gitlab"
-        },
-        {
-          "name": "Gitleaks",
-          "icon": "gitleaks"
-        },
-        {
-          "name": "CycloneDX",
-          "icon": "cyclonedx"
-        },
-        {
-          "name": "Cosign",
-          "icon": "sigstore"
-        },
-        {
-          "name": "Docker",
-          "icon": "docker"
-        }
-      ]
+      "name": "OWASP ZAP",
+      "icon": "owasp"
     },
     {
-      "role": "RED TEAMER",
-      "note": "exploit dev · tooling · AI agents",
-      "tools": [
-        {
-          "name": "Kali Linux",
-          "icon": "kalilinux"
-        },
-        {
-          "name": "Arch Linux",
-          "icon": "archlinux"
-        },
-        {
-          "name": "Bash",
-          "icon": "gnubash"
-        },
-        {
-          "name": "C++",
-          "icon": "cplusplus"
-        },
-        {
-          "name": "Go",
-          "icon": "go"
-        },
-        {
-          "name": "Python",
-          "icon": "python"
-        },
-        {
-          "name": "Claude Code",
-          "icon": "claudecode"
-        },
-        {
-          "name": "Frida",
-          "icon": "frida"
-        }
-      ]
+      "name": "Nmap",
+      "icon": "nmap"
     },
     {
-      "role": "SENIOR DEVELOPER",
-      "note": "backend · mobile · full-stack",
-      "tools": [
-        {
-          "name": "Kotlin",
-          "icon": "kotlin"
-        },
-        {
-          "name": "Android",
-          "icon": "android"
-        },
-        {
-          "name": "FastAPI",
-          "icon": "fastapi"
-        },
-        {
-          "name": "Django",
-          "icon": "django"
-        },
-        {
-          "name": "PostgreSQL",
-          "icon": "postgresql"
-        },
-        {
-          "name": "Redis",
-          "icon": "redis"
-        },
-        {
-          "name": "Next.js",
-          "icon": "nextdotjs"
-        },
-        {
-          "name": "Git",
-          "icon": "git"
-        }
-      ]
+      "name": "Wireshark",
+      "icon": "wireshark"
+    },
+    {
+      "name": "Metasploit",
+      "icon": "metasploit"
+    },
+    {
+      "name": "Hashcat",
+      "icon": "hashcat"
+    },
+    {
+      "name": "Postman",
+      "icon": "postman"
+    },
+    {
+      "name": "Curl",
+      "icon": "curl"
+    },
+    {
+      "name": "Semgrep",
+      "icon": "semgrep"
+    },
+    {
+      "name": "MobSF",
+      "icon": "mobsf"
+    },
+    {
+      "name": "DefectDojo",
+      "icon": "defectdojo"
+    },
+    {
+      "name": "GitLab CI/CD",
+      "icon": "gitlab"
+    },
+    {
+      "name": "Gitleaks",
+      "icon": "gitleaks"
+    },
+    {
+      "name": "CycloneDX",
+      "icon": "cyclonedx"
+    },
+    {
+      "name": "Cosign",
+      "icon": "sigstore"
+    },
+    {
+      "name": "Docker",
+      "icon": "docker"
+    },
+    {
+      "name": "Kali Linux",
+      "icon": "kalilinux"
+    },
+    {
+      "name": "Arch Linux",
+      "icon": "archlinux"
+    },
+    {
+      "name": "Bash",
+      "icon": "gnubash"
+    },
+    {
+      "name": "C++",
+      "icon": "cplusplus"
+    },
+    {
+      "name": "Go",
+      "icon": "go"
+    },
+    {
+      "name": "Python",
+      "icon": "python"
+    },
+    {
+      "name": "Claude Code",
+      "icon": "claudecode"
+    },
+    {
+      "name": "Frida",
+      "icon": "frida"
+    },
+    {
+      "name": "Kotlin",
+      "icon": "kotlin"
+    },
+    {
+      "name": "Android",
+      "icon": "android"
+    },
+    {
+      "name": "FastAPI",
+      "icon": "fastapi"
+    },
+    {
+      "name": "Django",
+      "icon": "django"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "postgresql"
+    },
+    {
+      "name": "Redis",
+      "icon": "redis"
+    },
+    {
+      "name": "Next.js",
+      "icon": "nextdotjs"
+    },
+    {
+      "name": "Git",
+      "icon": "git"
     }
   ],
   "projects": [

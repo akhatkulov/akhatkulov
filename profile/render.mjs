@@ -753,18 +753,15 @@ function customStackIcon(icon, t) {
 async function renderStack(mode) {
   const t = THEMES[mode];
   const W = 1280;
-  const tileW = 108;
-  const tileH = 108;
-  const tileGap = 12;
-  const rowGap = 14;
+  const tileW = 135;
+  const tileH = 135;
+  const gap = 16;
   const cols = 8;
   const padX = 44;
-  const tilesTop = 68;
-  const tilesAreaW = cols * tileW + (cols - 1) * tileGap;
-  const tilesX = W - padX - tilesAreaW;
-  const totalTools = config.stackGroups.reduce((s, g) => s + g.tools.length, 0);
-  const rows = config.stackGroups.reduce((s, g) => s + Math.ceil(g.tools.length / cols), 0);
-  const H = tilesTop + rows * tileH + (rows - 1) * rowGap + 34;
+  const top = 72;
+  const tools = config.stack.slice(0, 32);
+  const rows = Math.ceil(tools.length / cols);
+  const H = top + rows * tileH + Math.max(rows - 1, 0) * gap + 36;
   const D = 12;
   const anim = new Anim(D, 10.4, 11.2);
   const texts = [];
@@ -773,52 +770,32 @@ async function renderStack(mode) {
     return s;
   };
   const heading = T('STACK');
-  const summary = T(`${totalTools} tools · ${config.stackGroups.length} roles`);
-  let startRow = 0;
-  let idx = 0;
-  let colsSvg = '';
-  config.stackGroups.slice(0, 4).forEach((group, gi) => {
-    const groupRows = Math.ceil(group.tools.length / cols);
-    const rowY = tilesTop + startRow * (tileH + rowGap);
-    const headerCls = anim.add('rise', +(0.12 + gi * 0.06).toFixed(3), 0.35);
-    const role = T(group.role);
-    const note = T(group.note);
-    colsSvg += `<g class="${headerCls}">
-<rect x="${padX}" y="${rowY + 39}" width="10" height="10" rx="2" fill="${t.accent}"/>
-<text x="${padX + 18}" y="${rowY + 50}" font-size="15" font-weight="700" letter-spacing="0.3" fill="${t.accent}">${esc(role)}</text>
-<text x="${padX}" y="${rowY + 72}" font-size="11" fill="${t.muted}">${esc(note)}</text>
-</g>
-`;
-    group.tools.forEach((item, ti) => {
-      const r = Math.floor(ti / cols);
-      const c = ti % cols;
-      const x = tilesX + c * (tileW + tileGap);
-      const y = rowY + r * (tileH + tileGap);
-      const t0 = 0.3 + idx * 0.045;
-      const cls = anim.add('flip', +t0.toFixed(3), 0.45);
-      const name = T(item.name);
-      const iconCls = anim.add('pop', +(t0 + 0.12).toFixed(3), 0.3);
-      const custom = customStackIcon(item.icon, t);
-      const logo = `<g transform="translate(${n(x + 36)},${n(y + 22)}) scale(1.5)"><g class="${iconCls}">${custom || iconSvg(item.icon, t)}</g></g>`;
-      colsSvg += `<g class="${cls}">
-<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="14" fill="${t.tileBg}" stroke="${t.border}" stroke-width="1.5"/>
+  const summary = T(`${tools.length} tools`);
+  let tiles = '';
+  tools.forEach((item, idx) => {
+    const row = Math.floor(idx / cols);
+    const col = idx % cols;
+    const x = padX + col * (tileW + gap);
+    const y = top + row * (tileH + gap);
+    const t0 = 0.3 + idx * 0.045;
+    const cls = anim.add('flip', +t0.toFixed(3), 0.45);
+    const name = T(item.name);
+    const iconCls = anim.add('pop', +(t0 + 0.12).toFixed(3), 0.3);
+    const custom = customStackIcon(item.icon, t);
+    const logo = `<g transform="translate(${n(x + 46.5)},${n(y + 24)}) scale(1.75)"><g class="${iconCls}">${custom || iconSvg(item.icon, t)}</g></g>`;
+    tiles += `<g class="${cls}">
+<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="16" fill="${t.tileBg}" stroke="${t.border}" stroke-width="1.5"/>
 ${logo}
-<text x="${n(x + tileW / 2)}" y="${y + 90}" text-anchor="middle" font-size="12" font-weight="700" fill="${t.text}">${esc(name)}</text>
+<text x="${n(x + tileW / 2)}" y="${y + 109}" text-anchor="middle" font-size="14" font-weight="700" fill="${t.text}">${esc(name)}</text>
 </g>
 `;
-      idx += 1;
-    });
-    startRow += groupRows;
   });
   const body = `${cardBg(mode, W, H)}
-<text x="${padX}" y="42" font-size="13" font-weight="700" letter-spacing="1.5" fill="${t.muted}">${esc(heading)}</text>
-<text x="${W - padX}" y="42" text-anchor="end" font-size="12" fill="${t.muted}">${esc(summary)}</text>
-${colsSvg}`;
-  const svg = await svgCard({ mode, w: W, h: H, title: 'Stack by role', body, anim, texts });
-  const altStack = config.stackGroups
-    .map((g) => `${g.role}: ${g.tools.map((x) => x.name).join(', ')}`)
-    .join('. ');
-  return { svg, alt: `Stack by role — ${altStack}.` };
+<text x="${padX}" y="46" font-size="13" font-weight="700" letter-spacing="1.5" fill="${t.muted}">${esc(heading)}</text>
+<text x="${W - padX}" y="46" text-anchor="end" font-size="12" fill="${t.muted}">${esc(summary)}</text>
+${tiles}`;
+  const svg = await svgCard({ mode, w: W, h: H, title: 'Stack', body, anim, texts });
+  return { svg, alt: `Stack: ${tools.map((x) => x.name).join(', ')}.` };
 }
 
 function followersLabel(rawData) {
