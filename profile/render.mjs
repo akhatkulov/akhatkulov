@@ -621,77 +621,45 @@ async function renderRecognition(mode) {
     texts.push(String(s));
     return s;
   };
-  const word = rec.word.toUpperCase();
-  const letters = [...word];
-  const rows = 7;
-  const cols = letters.length * 6 - 1;
-  const pitch = 20;
-  const cell = 16;
-  const gridW = cols * pitch - (pitch - cell);
-  const gridH = rows * pitch - (pitch - cell);
-  const gx = 48;
-  const gy = Math.round((H - gridH) / 2);
-  const tx = gx + gridW + 44;
 
-  const rnd = mulberry32(0x4e415341);
-  let baseSvg = '';
-  for (let r = 0; r < rows; r += 1) {
-    for (let c = 0; c < cols; c += 1) {
-      const v = rnd();
-      const level = v < 0.34 ? 0 : v < 0.64 ? 1 : v < 0.84 ? 2 : v < 0.95 ? 3 : 4;
-      const bucket = Math.round(((c + r) * 0.012) / 0.05);
-      const cls = anim.add('popdim', +(0.1 + bucket * 0.05).toFixed(3), 0.28, {
-        dimStart: 1.05,
-        dimDur: 0.3,
-        dimTo: 0.16,
-      });
-      baseSvg += `<rect class="${cls}" opacity="0.16" x="${gx + c * pitch}" y="${gy + r * pitch}" width="${cell}" height="${cell}" rx="4" fill="${t.squares[level]}"/>`;
-    }
-  }
-
-  let litSvg = '';
-  letters.forEach((ch, li) => {
-    const pat = PIXEL[ch] ?? PIXEL_FALLBACK;
-    for (let rr = 0; rr < 7; rr += 1) {
-      for (let cc = 0; cc < 5; cc += 1) {
-        if (pat[rr][cc] !== '1') continue;
-        const c = li * 6 + cc;
-        const r = rr;
-        const delay = 0.55 + Math.round((c * 0.03 + r * 0.004) / 0.04) * 0.04;
-        const cls = anim.add('pop', +delay.toFixed(3), 0.3);
-        litSvg += `<rect class="${cls}" x="${gx + c * pitch}" y="${gy + r * pitch}" width="${cell}" height="${cell}" rx="4" fill="${t.full}"/>`;
-      }
-    }
-  });
-
-  const defs = `<defs><linearGradient id="recSweepGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="${t.sweep}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="recClip"><rect x="${gx}" y="${gy}" width="${gridW}" height="${gridH}" rx="6"/></clipPath></defs>`;
-  const sweepCss = `@keyframes recsweep{0%,6.9%{opacity:0;transform:translateX(-120px)}8.4%{opacity:1}15%{opacity:1;transform:translateX(${gridW + 6}px)}16.2%,100%{opacity:0;transform:translateX(${gridW + 6}px)}}.sw2{animation:recsweep ${D}s cubic-bezier(.3,.7,.3,1) infinite both;transform-box:fill-box;transform-origin:center}`;
+  const tileSize = 190;
+  const tileX = 48;
+  const tileY = Math.round((H - tileSize) / 2);
+  const logoSpan = 128;
+  const logoTx = tileX + (tileSize - logoSpan) / 2;
+  const logoTy = tileY + (tileSize - logoSpan) / 2;
+  const tx = tileX + tileSize + 44;
 
   const eyebrow = T(rec.eyebrow);
   const dateLabel = T(rec.dateLabel);
   const title = T(rec.title);
   const issuer = T(rec.issuer);
-  const descLines = wrapText(rec.description, 74).slice(0, 2);
+  const descLines = wrapText(rec.description, 90).slice(0, 2);
   const cta = T(rec.cta);
 
+  const tileCls = anim.add('pop', 0.12, 0.35);
+  const logoCls = anim.add('pop', 0.28, 0.35);
   const eyebrowCls = anim.add('fade', 0.15, 0.3);
   const dateCls = anim.add('fade', 0.25, 0.3);
-  const titleCls = anim.add('rise', 1.05, 0.4);
-  const issuerCls = anim.add('rise', 1.2, 0.35);
-  const ctaCls = anim.add('fade', 1.72, 0.35);
+  const titleCls = anim.add('rise', 0.95, 0.4);
+  const issuerCls = anim.add('rise', 1.1, 0.35);
+  const ctaCls = anim.add('fade', 1.58, 0.35);
 
   let descSvg = '';
   descLines.forEach((line, i) => {
     T(line);
-    const cls = anim.add('rise', +(1.38 + i * 0.12).toFixed(3), 0.32);
+    const cls = anim.add('rise', +(1.25 + i * 0.12).toFixed(3), 0.32);
     descSvg += `<text class="${cls}" x="${tx}" y="${168 + i * 22}" font-size="15" fill="${t.muted}">${esc(line)}</text>\n`;
   });
 
+  const defs = `<defs><linearGradient id="recSweepGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="${t.sweep}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="recClip"><rect x="${tileX}" y="${tileY}" width="${tileSize}" height="${tileSize}" rx="28"/></clipPath></defs>`;
+  const sweepCss = `@keyframes recsweep{0%,6.2%{opacity:0;transform:translateX(-110px)}7.5%{opacity:1}12.6%{opacity:1;transform:translateX(${tileSize + 10}px)}13.6%,100%{opacity:0;transform:translateX(${tileSize + 10}px)}}.sw2{animation:recsweep ${D}s cubic-bezier(.3,.7,.3,1) infinite both;transform-box:fill-box;transform-origin:center}`;
+
   const body = `${defs}
 ${cardBg(mode, W, H)}
-<g>${baseSvg}</g>
-<g>${litSvg}</g>
-<g clip-path="url(#recClip)"><rect class="an sw2" x="${gx}" y="${gy}" width="110" height="${gridH}" fill="url(#recSweepGrad)" opacity="0"/></g>
+<rect class="${tileCls}" x="${tileX}" y="${tileY}" width="${tileSize}" height="${tileSize}" rx="28" fill="${t.tileBg}" stroke="${t.border}" stroke-width="1.5"/>
+<g transform="translate(${n(logoTx)},${n(logoTy)}) scale(${(logoSpan / 24).toFixed(4)})"><g class="${logoCls}">${iconSvg('nasa', t)}</g></g>
+<g clip-path="url(#recClip)"><rect class="an sw2" x="${tileX}" y="${tileY}" width="95" height="${tileSize}" fill="url(#recSweepGrad)" opacity="0"/></g>
 <text class="${eyebrowCls}" x="${tx}" y="58" font-size="13" font-weight="700" letter-spacing="1.5" fill="${t.muted}">${esc(eyebrow)}</text>
 <text class="${dateCls}" x="1232" y="58" text-anchor="end" font-size="13" fill="${t.muted}">${esc(dateLabel)}</text>
 <text class="${titleCls}" x="${tx}" y="104" font-size="28" font-weight="700" fill="${t.text}">${esc(title)}</text>
