@@ -630,6 +630,8 @@ async function renderRecognition(mode) {
   const logoTy = tileY + (tileSize - logoSpan) / 2;
   const tx = tileX + tileSize + 44;
 
+  const logoFile = await readFile(path.resolve(root, rec.logo));
+  const logoSrc = `data:image/png;base64,${logoFile.toString('base64')}`;
   const eyebrow = T(rec.eyebrow);
   const dateLabel = T(rec.dateLabel);
   const title = T(rec.title);
@@ -658,7 +660,7 @@ async function renderRecognition(mode) {
   const body = `${defs}
 ${cardBg(mode, W, H)}
 <rect class="${tileCls}" x="${tileX}" y="${tileY}" width="${tileSize}" height="${tileSize}" rx="28" fill="${t.tileBg}" stroke="${t.border}" stroke-width="1.5"/>
-<g transform="translate(${n(logoTx)},${n(logoTy)}) scale(${(logoSpan / 24).toFixed(4)})"><g class="${logoCls}">${iconSvg('nasa', t)}</g></g>
+<g transform="translate(${n(logoTx)},${n(logoTy)})"><g class="${logoCls}"><image width="${logoSpan}" height="${logoSpan}" href="${logoSrc}" preserveAspectRatio="xMidYMid meet"/></g></g>
 <g clip-path="url(#recClip)"><rect class="an sw2" x="${tileX}" y="${tileY}" width="95" height="${tileSize}" fill="url(#recSweepGrad)" opacity="0"/></g>
 <text class="${eyebrowCls}" x="${tx}" y="58" font-size="13" font-weight="700" letter-spacing="1.5" fill="${t.muted}">${esc(eyebrow)}</text>
 <text class="${dateCls}" x="1232" y="58" text-anchor="end" font-size="13" fill="${t.muted}">${esc(dateLabel)}</text>
