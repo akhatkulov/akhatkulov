@@ -8,9 +8,9 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img alt="Stack: Burp Suite, OWASP ZAP, Nmap, Wireshark, Metasploit, Hashcat, Postman, Curl, Semgrep, MobSF, DefectDojo, GitLab CI/CD, Gitleaks, CycloneDX, Cosign, Docker, Kali Linux, Arch Linux, Bash, C++, Go, Python, Claude Code, Frida, Kotlin, Android, FastAPI, Django, PostgreSQL, Redis, Next.js, Git." src="profile/cards/stack-light.svg" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img alt="GitHub stats: 347 commits, 4 pull requests, 0 issues, 330 stars, 85 repos." src="profile/cards/stats-light.svg" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img alt="Most used languages: JavaScript 41.5%, Python 32.1%, HTML 6.8%, Go 4.4%, CSS 3.8%, Other 11.4%." src="profile/cards/languages-light.svg" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img alt="GitHub stats: 347 commits, 4 pull requests, 0 issues, 331 stars, 85 repos." src="profile/cards/stats-light.svg" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img alt="Most used languages: JavaScript 41.5%, Python 32.1%, HTML 6.8%, Go 4.4%, CSS 3.8%, Other 11.4%." src="profile/cards/languages-light.svg" width="49%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img alt="Contribution graph: 6,854 contributions, current streak 14 days, longest streak 36 days." src="profile/cards/streak-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img alt="Contribution graph: 6,900 contributions, current streak 16 days, longest streak 36 days." src="profile/cards/streak-light.svg" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-head-dark.svg"><img alt="Projects — selected work and open source repositories." src="profile/cards/projects-head-light.svg" width="100%"></picture>
 
