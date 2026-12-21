@@ -95,7 +95,7 @@ text{font-family:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,m
 <rect class="an a9" x="64" y="161" width="56" height="12" rx="3" fill="#9A0B10"/>
 <rect class="an a10" x="64" y="144" width="56" height="12" rx="3" fill="#9A0B10"/>
 <rect class="an a11" x="64" y="127" width="56" height="12" rx="3" fill="#9A0B10"/>
-<text class="an a12" x="92" y="115" text-anchor="middle" font-size="24" font-weight="700" fill="#1E0B0C">347</text>
+<text class="an a12" x="92" y="115" text-anchor="middle" font-size="24" font-weight="700" fill="#1E0B0C">338</text>
 <text class="an a13" x="92" y="354" text-anchor="middle" font-size="13" fill="#7A5E5A">commits</text>
 <rect class="an a4" x="175" y="314" width="56" height="12" rx="3" fill="#9A0B10"/>
 <rect class="an a5" x="175" y="297" width="56" height="12" rx="3" fill="#9A0B10"/>
