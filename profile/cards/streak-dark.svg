@@ -406,7 +406,7 @@ text{font-family:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,m
 <rect class="an a17" x="673" y="203" width="14" height="14" rx="3" fill="#FF5A5E"/>
 <rect class="an a17" x="673" y="220" width="14" height="14" rx="3" fill="#E1141A"/>
 <rect class="an a17" x="690" y="118" width="14" height="14" rx="3" fill="#E1141A"/>
-<rect class="an a17" x="690" y="135" width="14" height="14" rx="3" fill="#FF5A5E"/>
+<rect class="an a17" x="690" y="135" width="14" height="14" rx="3" fill="#E1141A"/>
 <rect class="an a17" x="690" y="152" width="14" height="14" rx="3" fill="#5A0D12"/>
 <rect class="an a17" x="690" y="169" width="14" height="14" rx="3" fill="#FF5A5E"/>
 <rect class="an a17" x="690" y="186" width="14" height="14" rx="3" fill="#E1141A"/>
@@ -501,9 +501,10 @@ text{font-family:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,m
 <rect class="an a23" x="911" y="152" width="14" height="14" rx="3" fill="#FF5A5E"/>
 <rect class="an a23" x="911" y="169" width="14" height="14" rx="3" fill="#FF5A5E"/>
 <rect class="an a23" x="911" y="186" width="14" height="14" rx="3" fill="#FF5A5E"/>
-<rect class="an a23" x="911" y="203" width="14" height="14" rx="3" fill="#9A1218"/>
+<rect class="an a23" x="911" y="203" width="14" height="14" rx="3" fill="#E1141A"/>
 <rect class="an a23" x="911" y="220" width="14" height="14" rx="3" fill="#9A1218"/>
-<rect class="an a23" x="928" y="118" width="14" height="14" rx="3" fill="#E1141A"/>
+<rect class="an a23" x="928" y="118" width="14" height="14" rx="3" fill="#FF5A5E"/>
+<rect class="an a23" x="928" y="135" width="14" height="14" rx="3" fill="#E1141A"/>
 
 <rect class="an a24" x="775" y="135" width="14" height="14" rx="3" fill="#FF5A5E" stroke="#FBF3EC" stroke-width="1.2"/>
 <rect class="an a25" x="775" y="152" width="14" height="14" rx="3" fill="#FF5A5E" stroke="#FBF3EC" stroke-width="1.2"/>
@@ -548,13 +549,13 @@ text{font-family:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,m
 <line x1="960" y1="76" x2="960" y2="316" stroke="#2E1A1C" stroke-width="1.5"/>
 <g class="an a60">
 <text x="986" y="84" font-size="11" font-weight="700" letter-spacing="1" fill="#A98F8B">TOTAL CONTRIBUTIONS</text>
-<text x="986" y="122" font-size="30" font-weight="700" fill="#FBF3EC">7,605</text>
-<text x="986" y="144" font-size="11" fill="#A98F8B">Dec 28, 2025 – Dec 27, 2026</text>
+<text x="986" y="122" font-size="30" font-weight="700" fill="#FBF3EC">7,633</text>
+<text x="986" y="144" font-size="11" fill="#A98F8B">Dec 28, 2025 – Dec 28, 2026</text>
 </g>
 <g class="an a61">
 <text x="986" y="184" font-size="11" font-weight="700" letter-spacing="1" fill="#A98F8B">CURRENT STREAK</text>
-<text x="986" y="222" font-size="30" font-weight="700" fill="#FBF3EC">25 days</text>
-<text x="986" y="244" font-size="11" fill="#A98F8B">Dec 3, 2026 – Dec 27, 2026</text>
+<text x="986" y="222" font-size="30" font-weight="700" fill="#FBF3EC">26 days</text>
+<text x="986" y="244" font-size="11" fill="#A98F8B">Dec 3, 2026 – Dec 28, 2026</text>
 </g>
 <g class="an a62">
 <text x="986" y="284" font-size="11" font-weight="700" letter-spacing="1" fill="#A98F8B">LONGEST STREAK</text>
