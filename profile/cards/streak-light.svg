@@ -508,7 +508,8 @@ text{font-family:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,m
 <rect class="an a23" x="928" y="152" width="14" height="14" rx="3" fill="#E1141A"/>
 <rect class="an a23" x="928" y="169" width="14" height="14" rx="3" fill="#F08A80"/>
 <rect class="an a23" x="928" y="186" width="14" height="14" rx="3" fill="#E1141A"/>
-<rect class="an a23" x="928" y="203" width="14" height="14" rx="3" fill="#F08A80"/>
+<rect class="an a23" x="928" y="203" width="14" height="14" rx="3" fill="#E1141A"/>
+<rect class="an a23" x="928" y="220" width="14" height="14" rx="3" fill="#F1E2DD"/>
 
 <rect class="an a24" x="775" y="135" width="14" height="14" rx="3" fill="#E1141A" stroke="#FFFFFF" stroke-width="1.2"/>
 <rect class="an a25" x="775" y="152" width="14" height="14" rx="3" fill="#E1141A" stroke="#FFFFFF" stroke-width="1.2"/>
@@ -553,8 +554,8 @@ text{font-family:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,m
 <line x1="960" y1="76" x2="960" y2="316" stroke="#EAD3CC" stroke-width="1.5"/>
 <g class="an a60">
 <text x="986" y="84" font-size="11" font-weight="700" letter-spacing="1" fill="#7A5E5A">TOTAL CONTRIBUTIONS</text>
-<text x="986" y="122" font-size="30" font-weight="700" fill="#1E0B0C">7,716</text>
-<text x="986" y="144" font-size="11" fill="#7A5E5A">Dec 28, 2025 – Jan 1, 2027</text>
+<text x="986" y="122" font-size="30" font-weight="700" fill="#1E0B0C">7,717</text>
+<text x="986" y="144" font-size="11" fill="#7A5E5A">Dec 28, 2025 – Jan 2, 2027</text>
 </g>
 <g class="an a61">
 <text x="986" y="184" font-size="11" font-weight="700" letter-spacing="1" fill="#7A5E5A">CURRENT STREAK</text>
